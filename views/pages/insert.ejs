@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+/**
+  * @file     insert.ejs
+  * @author   Éliott Desbordes-Boom (202257861@edu.clg.qc.ca)
+  * @version  1
+  * @date     20/10/2025
+  * @brief    Laboratoire 6 - Page d'insertion d'un pays
+  */
+-->
+
+<html lang="fr">
+  <head>
+    <%- include('../partials/head') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <%- include('../partials/header') %>
+    </header>
+
+    <main class="container mt-4">
+      <h1 class="mb-4">Partie 4 - Requête d'insertion d'une donnée dans la table :</h1>
+      
+      <% if (typeof message !== 'undefined' && message) { %>
+        <div class="alert <%= message.includes('succès') ? 'alert-success' : 'alert-danger' %>" role="alert">
+          <%= message %>
+        </div>
+      <% } %>
+
+      <div class="card shadow">
+        <div class="card-body">
+          <form method="POST" action="/insert">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="id" class="form-label">ID Pays (numéro) *</label>
+                <input type="number" class="form-control" id="id" name="id" required min="1" max="255" placeholder="Ex: 15">
+                <div class="form-text">Numéro unique entre 1 et 255</div>
+              </div>
+              <div class="col-md-6">
+                <label for="pays" class="form-label">Nom du Pays *</label>
+                <input type="text" class="form-control" id="pays" name="pays" required placeholder="Ex: France">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="capitale" class="form-label">Capitale *</label>
+                <input type="text" class="form-control" id="capitale" name="capitale" required placeholder="Ex: Paris">
+              </div>
+              <div class="col-md-6">
+                <label for="superficie" class="form-label">Superficie (km²) *</label>
+                <input type="number" class="form-control" id="superficie" name="superficie" required min="0" placeholder="Ex: 551695">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="nbhab" class="form-label">Population *</label>
+                <input type="number" class="form-control" id="nbhab" name="nbhab" required min="0" placeholder="Ex: 67000000">
+              </div>
+              <div class="col-md-6">
+                <label for="pib" class="form-label">PIB (en milliards USD)</label>
+                <input type="number" class="form-control" id="pib" name="pib" step="0.01" placeholder="Ex: 2500.50">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="dejavisite" class="form-label">Déjà visité ? *</label>
+              <select class="form-select" id="dejavisite" name="dejavisite" required>
+                <option value="">Sélectionnez...</option>
+                <option value="O">Oui</option>
+                <option value="N">Non</option>
+              </select>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Insérer le pays
+              </button>
+              <a href="/" class="btn btn-secondary">Retour à l'accueil</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="alert alert-info mt-4" role="alert">
+        <strong>Note :</strong> La densité de population sera calculée automatiquement (Population / Superficie).
+      </div>
+    </main>
+
+    <footer class="mt-5">
+      <%- include('../partials/footer') %>
+    </footer>
+  </body>
+</html>

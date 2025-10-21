@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+/**
+  * @file     accueil.ejs
+  * @author   Éliott Desbordes-Boom (202257861@edu.clg.qc.ca)
+  * @version  1
+  * @date     20/10/2025
+  * @brief    Laboratoire 6 - Page d'accueil du site
+  */
+-->
+
+<html lang="fr">
+  <head>
+    <%- include('../partials/head') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <%- include('../partials/header') %>
+    </header>
+
+      <main class="container mt-4 px-3">
+        <h1>Partie 2 - Mise en place d'un serveur Node JS :</h1></br>
+        <div class="container">
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered table-sm">
+            <thead class="table-primary">
+              <tr>
+                <% if (data && data.length) { %>
+                  <% Object.keys(data[0]).forEach(function(key){ %>
+                    <th><%= key %></th>
+                  <% }); %>
+                <% } else { %>
+                  <th>Aucune donnée</th>
+                <% } %>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (data && data.length) { %>
+                <% data.forEach(function(row, idx){ %>
+                  <tr>
+                    <% Object.keys(row).forEach(function(key){ %>
+                      <td><%= row[key] %></td>
+                    <% }) %>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </main>
+
+    <footer class="mt-4">
+      <%- include('../partials/footer') %>
+    </footer>
+  </body>
+</html>
