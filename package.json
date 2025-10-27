@@ -1,11 +1,12 @@
 {
-  "name": "integsyst_lab6-siteavecsql_a25_eliodb",
+  "name": "integsyst_lab7-sql-sessions_a25_eliodb",
   "version": "1.0.0",
-  "description": "Laboratoire 6 - Base de donné avec SQL",
+  "description": "Laboratoire 7 - SQL et Sessions utilisateurs",
   "keywords": [
     "SQL",
     "MariaDB",
-    "Lab6"
+    "Sessions",
+    "Lab7"
   ],
   "license": "ISC",
   "author": "Éliott Desbordes-Boom",
@@ -18,6 +19,7 @@
   "dependencies": {
     "body-parser": "^2.2.0",
     "bootstrap": "^5.3.8",
+    "cookie-session": "^2.1.1",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "mysql": "^2.18.1"

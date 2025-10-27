@@ -2,7 +2,7 @@
  * @file     404.js
  * @author   Éliott Desbordes-Boom (202257861@edu.clg.qc.ca)
  * @version  1
- * @date     20/10/2025
+ * @date     27/10/2025
  * @brief    Routeur pour la gestion de la page 404 (page non trouvée)
  */
 
